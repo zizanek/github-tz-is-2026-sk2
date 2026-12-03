@@ -1,4 +1,6 @@
-﻿Console.Clear();
+﻿using System.Data.Common;
+
+Console.Clear();
 string again = "a";
 // .ToLower() převede vstup na malá písmena, takže program bude pokračovat při zadávání "a" tak i "A"
 while(again.ToLower() == "a" )
@@ -94,6 +96,48 @@ while(again.ToLower() == "a" )
     Console.WriteLine($"Pozice prvního minima: {posMin}");
     Console.WriteLine("==============================================");
     Console.WriteLine();
+
+    // Nová část - převod maxima do binární (dvojkové) soustavy
+
+    // Ošetření speciálních případů (nula a záporná čísla)
+    if(max == 0)
+    {
+        Console.Write($"Binární zápis maxima ({max}): 0");
+    }
+    else if(max < 0)
+    {
+        Console.Write("Maximum je záporné číslo - nebudeme převádět.");   
+    }
+    else 
+    {
+        // Pracovní proměnná, abychom si hodnotu původního maxima nepřepsali
+        int tempMax = max;
+
+        // Pole pro uložení zbytků po celočíselném dělení (datový typ int má max 32 bitů, velikost 32 tedy vždy stačí)
+        int[] remainders = new int[32];
+        int count = 0; // Počítadlo, kolik bitů (zbytků) jsme získali
+
+        // Hlavní cyklus pro převod do binární soustavy
+        while(tempMax > 0)
+        {
+            // Zbytek po dělení základem soustavy (v případě binární soustavy je to 2)
+            remainders[count] = tempMax % 2;
+
+            // Celočíselné dělení 2 (proto, abychom se posunuli na další řád)
+            tempMax = tempMax / 2;
+
+            // Zvyšení počtu nalezených zbytků
+            count++; 
+        }
+
+        // Výpis zbytků, ale v opačném pořadí (od posledního k prvnímu)
+        Console.Write($"Binární zápis maxima ({max}): ");
+        for(int i = count-1; i >= 0; i--)
+        {
+            Console.Write(remainders[i]);
+        }
+        Console.WriteLine();
+    }
 
     // Konec jádra konkrétního algoritmu
 
